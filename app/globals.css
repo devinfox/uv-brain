@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+/*
+ * UVBrain design tokens.
+ *
+ * Two grounds: Paper (default) and Cosmos (dark). Components reference the
+ * semantic tokens only; those re-map under [data-ground="cosmos"] so a single
+ * component renders correctly on either. WCAG ratios are recorded inline.
+ */
+
+@theme {
+  /* Brand palette */
+  --color-ultraviolet: #5b3ce4; /* Primary, links, key UI, "UV" in wordmark */
+  --color-ultraviolet-hover: #4d31c9;
+  --color-ultraviolet-press: #4028a8;
+  --color-lumen: #c6f24c; /* Accent */
+  --color-lumen-deep: #a8d92e;
+  --color-cosmos: #120c24; /* Dark surfaces, hero grounds */
+  --color-aura: #ece7fb; /* Soft fills, selected states, header washes */
+  --color-paper: #f4f3fa; /* Default light background */
+  --color-ink-base: #191325; /* Body text on light */
+
+  /* Status colours. Not used as brand accents. */
+  --color-verdant: #34d6b0;
+  --color-ember: #ff6b6b;
+
+  /* Spectrum rays, matching uvbrain-icon.svg */
+  --color-ray-1: #a98bff;
+  --color-ray-2: #35c6de;
+  --color-ray-3: #34d6b0;
+  --color-ray-4: #c6f24c;
+  /* Brain contour gradient */
+  --color-prism-1: #b39bff;
+  --color-prism-2: #5aaee8;
+  --color-prism-3: #4fe0a8;
+
+  /* Type */
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: 1.75rem;
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.018em;
+  --text-h2: 1.375rem;
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.35;
+  --text-h3--letter-spacing: -0.01em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.45;
+
+  /* Shape */
+  --radius-field: 0.875rem;
+  --radius-card: 1.25rem;
+  --radius-sheet: 1.75rem;
+
+  --shadow-card: 0 1px 2px rgb(18 12 36 / 0.04), 0 8px 24px -12px rgb(18 12 36 / 0.14);
+  --shadow-raised: 0 2px 4px rgb(18 12 36 / 0.06), 0 16px 32px -16px rgb(18 12 36 / 0.2);
+  --shadow-fab: 0 8px 20px -6px rgb(91 60 228 / 0.45);
+}
+
+/* Semantic tokens. Components reference only these. */
+@theme {
+  --color-ground: #f4f3fa;
+  --color-surface: #ffffff;
+  /* Selected rows, chosen tiles, brand badges */
+  --color-accent-soft: #ece7fb;
+  --color-surface-sunken: #eceaf4;
+  --color-ink: #191325; /* 16.40:1 on Paper, AAA */
+  --color-ink-muted: #544c6e; /*  7.23:1 on Paper, AAA */
+  --color-ink-subtle: #726a8c; /*  4.58:1 on Paper, AA  */
+  --color-line: #e0dded;
+  --color-line-strong: #cbc7dc;
+  --color-brand: #5b3ce4; /*  5.93:1 on Paper, AA  */
+  --color-brand-hover: #4d31c9;
+  --color-brand-press: #4028a8;
+  --color-on-brand: #ffffff; /*  6.54:1 on Ultraviolet, AA */
+
+  /* Text-safe counterparts to Verdant and Ember, which fail AA as text */
+  --color-verdant-ink: #0f6b57; /*  6.44:1 on Surface, AA  */
+  --color-ember-ink: #b23434; /*  6.12:1 on Surface, AA  */
+  --color-danger: #b23434; /* White text on destructive controls. Stable on both grounds. */
+}
+
+/* Cosmos ground. Ultraviolet measures 2.91:1 here, so brand lifts to #B39BFF. */
+[data-ground="cosmos"] {
+  --color-ground: #120c24;
+  --color-surface: #1c1533;
+  --color-accent-soft: rgb(179 155 255 / 0.18); /* white on it, 17.44:1 */
+  --color-surface-sunken: #271f45;
+  --color-ink: #ffffff; /* 19.03:1 on Cosmos, AAA */
+  --color-ink-muted: #c3bdd8; /* 10.50:1 on Cosmos, AAA */
+  --color-ink-subtle: #aba4c4; /*  8.01:1 on Cosmos, AAA */
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-line-strong: rgb(255 255 255 / 0.24);
+  --color-brand: #b39bff; /*  8.20:1 on Cosmos, AAA */
+  --color-brand-hover: #c4b2ff;
+  --color-brand-press: #9e82f5;
+  --color-on-brand: #120c24;
+  --color-verdant-ink: #5fe8c6; /* 12.54:1 on Cosmos, AAA */
+  --color-ember-ink: #ff9a9a; /*  9.37:1 on Cosmos, AAA */
+
+  color: var(--color-ink);
+}
+
+/* [data-ground] re-maps tokens only. Painting the ground is opt-in. */
+.ground-cosmos {
+  background-color: var(--color-cosmos);
+}
+
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Page composition. See docs/brand.md. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --page-block: clamp(2rem, 5vw, 4rem);
+  --section-gap: clamp(2rem, 4vw, 3rem);
+  --panel-padding: clamp(1.25rem, 2.5vw, 1.5rem);
+  --layout-wide: 72rem;
+  --layout-reading: 48rem;
+  --layout-form: 32rem;
+  --layout-rail: 20rem;
+}
+
+/* Shared wireframes: page, header, section, panel, actions. Not page overrides. */
+@layer components {
+  .ui-page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: calc(var(--page-width, var(--layout-wide)) + 2 * var(--page-gutter));
+    padding: var(--page-block) var(--page-gutter);
+  }
+  .ui-stack { display: flex; flex-direction: column; gap: var(--stack-gap, var(--space-6)); }
+  .ui-page-title {
+    overflow-wrap: anywhere;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .ui-split { display: grid; gap: var(--space-6); align-items: start; }
+  .ui-grid { display: grid; gap: var(--space-6); }
+  .ui-actions { display: flex; flex-direction: column; gap: var(--space-3); }
+  .ui-section { scroll-margin-top: var(--space-8); }
+  .ui-panel { padding: var(--panel-padding); }
+  .ui-disclosure > summary { list-style: none; }
+  .ui-disclosure > summary::-webkit-details-marker { display: none; }
+  .ui-disclosure[open] > summary .ui-disclosure-icon { transform: rotate(180deg); }
+  @media (min-width: 40rem) {
+    .ui-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .ui-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .ui-split { grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); gap: var(--space-8); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+  }
+
+  /* Fraunces axes. Override SOFT/WONK via --fraunces-soft / --fraunces-wonk. */
+  .font-display {
+    font-optical-sizing: auto;
+    font-variation-settings:
+      "SOFT" var(--fraunces-soft, 0),
+      "WONK" var(--fraunces-wonk, 0);
+  }
+
+  ::selection {
+    background: var(--color-aura);
+    color: var(--color-cosmos);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* Single-page introduction */
+.site {
+  padding-block: 0;
+  max-width: calc(68rem + 2 * var(--page-gutter));
+  line-height: 1.55;
+}
+
+.site p { color: var(--color-ink-muted); max-width: 46ch; }
+
+.masthead, nav, footer, .sample-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.masthead {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+nav { gap: var(--space-8); }
+
+a, summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 650;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+a:hover, summary:hover {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hero, .information {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--section-gap);
+}
+
+.hero { align-items: center; padding-block: var(--page-block); }
+
+.site .eyebrow {
+  color: var(--color-brand);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  line-height: 1.08;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  margin-block: var(--space-4) var(--space-6);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.intro p:last-child { font-size: 1.125rem; max-width: 39ch; }
+
+h2 {
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.sample-heading {
+  color: var(--color-ink-muted);
+  font-size: var(--text-caption);
+  gap: var(--space-1);
+}
+
+.sample h2 {
+  font-size: var(--text-h2);
+  margin-block: var(--space-6) var(--space-5);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-1);
+  height: var(--space-16);
+  margin-bottom: var(--space-6);
+}
+
+.bar span { border-radius: var(--space-2); }
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.choices button {
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-field);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  min-height: var(--space-12);
+  cursor: pointer;
+}
+
+.choices button:hover {
+  background: var(--color-accent-soft);
+  border-color: var(--color-brand);
+}
+
+.choices button[aria-pressed="true"] {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  border-color: var(--color-brand);
+}
+
+.site .feedback {
+  font-size: 0.9375rem;
+  margin-top: var(--space-4);
+  max-width: none;
+  min-height: 3.1em;
+}
+
+.information {
+  border-top: 1px solid var(--color-line);
+  padding-block: var(--section-gap);
+}
+
+.email {
+  align-self: flex-start;
+  overflow-wrap: anywhere;
+  color: var(--color-brand);
+}
+
+footer {
+  border-top: 1px solid var(--color-line);
+  padding-block: var(--space-4);
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+  align-items: baseline;
+}
+
+details { text-align: right; max-width: 46ch; }
+details p { text-align: left; }
+
+@media (max-width: 47.5rem) {
+  .hero, .information { grid-template-columns: minmax(0, 1fr); }
+  .site { max-width: 36rem; }
+  .masthead { padding-block: var(--space-3); gap: var(--space-2); }
+  nav { gap: var(--space-4); font-size: var(--text-caption); }
+  .intro p:last-child { font-size: 1.0625rem; }
+  h1 { margin-bottom: var(--space-4); }
+  footer { gap: var(--space-2); }
+}
+
+@media (max-width: 22.5rem) {
+  nav { gap: var(--space-3); }
+  .choices { gap: var(--space-2); }
+  .sample-heading { flex-direction: column; align-items: start; }
+}
+
+@media (forced-colors: active) {
+  .bar span { border: 1px solid CanvasText; }
+  .bar .bg-brand { forced-color-adjust: none; background: CanvasText; }
+  .choices button[aria-pressed="true"] { border: 3px solid Highlight; }
+}

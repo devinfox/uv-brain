@@ -10,3 +10,6 @@ next-env.d.ts
 *.log
 # Internal planning stays local.
 PROPOSAL.md
+
+# Local pre-redesign copies
+.backup-pre-redesign/

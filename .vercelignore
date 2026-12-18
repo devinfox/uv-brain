@@ -3,3 +3,5 @@ docs/
 README.md
 AGENTS.md
 .env*
+.backup-pre-redesign/
+Preview Site.command

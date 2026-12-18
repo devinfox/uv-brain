@@ -3,23 +3,24 @@ import { Logo } from "@/components/ui/Logo";
 
 const columns = [
   {
-    title: "Product",
+    title: "Platform",
     links: [
-      { href: "/how-it-works", label: "How it works" },
-      { href: "/families", label: "For families" },
-      { href: "/subjects", label: "What kids learn" },
+      { href: "/platform", label: "Platform overview" },
+      { href: "/subjects", label: "Subjects" },
+    ],
+  },
+  {
+    title: "Solutions",
+    links: [
+      { href: "/k-12", label: "K–12 schools" },
+      { href: "/higher-education", label: "Higher education" },
     ],
   },
   {
     title: "Company",
     links: [
       { href: "/about", label: "About UVBrain" },
-      { href: "/contact", label: "Contact" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
+      { href: "/contact", label: "Schedule a demo" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },
     ],
@@ -34,8 +35,8 @@ export function SiteFooter() {
           <div className="footer-brand">
             <Logo size={34} ground="cosmos" />
             <p>
-              Personalized learning in every subject for K–12 students, with family
-              accounts that keep parents in the loop.
+              The AI learning platform for schools, districts, colleges and
+              universities.
             </p>
             <a className="footer-email" href="mailto:info@uvbrain.com">
               info@uvbrain.com
@@ -54,7 +55,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-base">
           <span>© {new Date().getFullYear()} UVBrain. All rights reserved.</span>
-          <span>Learning software for K–12 students and families.</span>
+          <span>Personalized learning for every stage of education.</span>
         </div>
       </div>
     </footer>

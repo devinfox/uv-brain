@@ -21,11 +21,11 @@ const hanken = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "UVBrain | Personalized K–12 learning in every subject",
+    default: "UVBrain | The AI learning platform for schools and universities",
     template: "%s | UVBrain",
   },
   description:
-    "UVBrain is an AI-powered learning app that personalizes K–12 learning in every subject, from math and reading to science and history, with family accounts that keep parents in the loop.",
+    "UVBrain is the AI learning platform that personalizes learning for every student, with insight for educators, across K–12 schools, districts, colleges and universities.",
   robots: { index: false, follow: false },
 };
 

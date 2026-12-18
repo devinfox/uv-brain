@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 
 export const navLinks = [
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/families", label: "For families" },
-  { href: "/subjects", label: "What kids learn" },
+  { href: "/platform", label: "Platform" },
+  { href: "/k-12", label: "K–12" },
+  { href: "/higher-education", label: "Higher education" },
+  { href: "/subjects", label: "Subjects" },
   { href: "/about", label: "About" },
 ];
 
@@ -31,7 +32,7 @@ export function SiteHeader() {
         </nav>
 
         <Link href="/contact" className="btn btn-primary btn-sm header-cta">
-          Get early access
+          Schedule a demo
         </Link>
 
         {/* Keyed by path so the menu closes after navigating. */}
@@ -47,7 +48,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link href="/contact" className="btn btn-primary">
-              Get early access
+              Schedule a demo
             </Link>
           </nav>
         </details>

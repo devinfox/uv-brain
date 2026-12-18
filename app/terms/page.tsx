@@ -16,9 +16,9 @@ export default function Terms() {
       <section className="band band-tight">
         <div className="shell narrow prose legal">
           <p>
-            These terms cover your use of the UVBrain website at uvbrain.com. The
-            UVBrain learning app will have its own terms, which families will agree
-            to when they create an account.
+            These terms cover your use of the UVBrain website at uvbrain.com. Use of the
+            UVBrain learning platform will be governed by separate agreements with each
+            institution.
           </p>
 
           <h2>Using this website</h2>

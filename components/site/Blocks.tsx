@@ -42,8 +42,8 @@ export function SectionIntro({
 }
 
 export function CtaBand({
-  title = "Bring UVBrain home.",
-  children = "We’re opening UVBrain to families in stages. Tell us a little about your learners and we’ll be in touch about early access.",
+  title = "See UVBrain in action.",
+  children = "Schedule a personalized walkthrough for your school, district or campus, and see how UVBrain fits the way you teach.",
 }: {
   title?: string;
   children?: ReactNode;
@@ -59,10 +59,10 @@ export function CtaBand({
           </div>
           <div className="cta-actions">
             <Link href="/contact" className="btn btn-lumen">
-              Request early access
+              Schedule a demo
             </Link>
-            <Link href="/how-it-works" className="btn btn-ghost-light">
-              See how it works
+            <Link href="/platform" className="btn btn-ghost-light">
+              Explore the platform
             </Link>
           </div>
         </div>
@@ -71,7 +71,7 @@ export function CtaBand({
   );
 }
 
-export function Icon({ name }: { name: "spark" | "book" | "path" | "chat" | "family" | "shield" | "check" | "chart" | "clock" | "target" }) {
+export function Icon({ name }: { name: "spark" | "book" | "path" | "chat" | "family" | "shield" | "check" | "chart" | "clock" | "target" | "school" | "campus" | "layers" | "users" }) {
   const paths: Record<string, ReactNode> = {
     spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />,
     book: <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" />,
@@ -83,6 +83,10 @@ export function Icon({ name }: { name: "spark" | "book" | "path" | "chat" | "fam
     chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
     clock: <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" />,
     target: <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01" />,
+    school: <path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M12 9.5h.01" />,
+    campus: <path d="M2 9 12 4l10 5-10 5zM6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6" />,
+    layers: <path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />,
+    users: <path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM22 20v-1.5a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8" />,
   };
   return (
     <svg viewBox="0 0 24 24" className="icon" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

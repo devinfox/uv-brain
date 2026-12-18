@@ -17,8 +17,8 @@ export default function Privacy() {
         <div className="shell narrow prose legal">
           <p>
             This notice explains how the UVBrain website at uvbrain.com handles
-            information. The UVBrain learning app will have its own privacy policy,
-            which we will publish before families create accounts.
+            information. The UVBrain learning platform will be covered by separate privacy
+            terms agreed with each institution that uses it.
           </p>
 
           <h2>What this website collects</h2>
@@ -52,7 +52,7 @@ export default function Privacy() {
 
           <h2>Children</h2>
           <p>
-            This website is meant for parents, guardians and other adults. It does
+            This website is meant for educators, administrators and other adults. It does
             not ask children for personal information. If you believe a child has
             emailed us, contact us and we will delete the message.
           </p>

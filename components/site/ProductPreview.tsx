@@ -1,28 +1,28 @@
 /*
  * Illustrative product previews drawn in HTML. They show the shape of the
- * experience (a learning path, a parent summary) with a fictional learner and
- * contain no real data, screenshots or internal product details.
+ * experience with fictional students and classes, and contain no real data,
+ * screenshots or internal product details.
  */
 
 export function StudentPreview() {
   const plan = [
-    { skill: "Equivalent fractions", subject: "Math", state: "done" },
-    { skill: "Finding the main idea", subject: "Reading", state: "now" },
-    { skill: "The water cycle", subject: "Science", state: "next" },
+    { skill: "Solving linear equations", subject: "Algebra I", state: "done" },
+    { skill: "Cell structure and function", subject: "Biology", state: "now" },
+    { skill: "Writing a thesis statement", subject: "English", state: "next" },
   ] as const;
 
   return (
-    <figure className="preview" aria-label="Illustration of a student's learning plan in UVBrain">
+    <figure className="preview" aria-label="Illustration of a student's personalized learning plan in UVBrain">
       <div className="preview-device">
         <div className="preview-top">
           <span className="preview-dots" aria-hidden="true">
             <i /> <i /> <i />
           </span>
-          <span>Maya · Grade 3</span>
+          <span>Jordan · Grade 9</span>
         </div>
         <div className="preview-body">
           <p className="preview-kicker">Today’s plan</p>
-          <p className="preview-title">Hi Maya! Three short steps today.</p>
+          <p className="preview-title">Three steps, picked for you.</p>
           <ol className="preview-plan">
             {plan.map((item) => (
               <li key={item.skill} data-state={item.state}>
@@ -39,7 +39,7 @@ export function StudentPreview() {
           </ol>
           <div className="preview-meter">
             <div>
-              <span>Fractions</span>
+              <span>Biology · Unit 2</span>
               <span>3 of 5 skills</span>
             </div>
             <div className="meter" aria-hidden="true">
@@ -52,55 +52,63 @@ export function StudentPreview() {
       <div className="preview-float" aria-hidden="true">
         <span className="float-icon">✓</span>
         <span>
-          <strong>Nice work!</strong>
-          <small>4 of 6 parts are shaded, so it’s 4/6.</small>
+          <strong>Mastered!</strong>
+          <small>Linear equations moved to review.</small>
         </span>
       </div>
-      <figcaption className="sr-only">Illustration with a fictional learner.</figcaption>
+      <figcaption className="sr-only">Illustration with a fictional student.</figcaption>
     </figure>
   );
 }
 
-export function ParentPreview() {
-  const rows = [
-    { label: "Lessons finished", value: "5" },
-    { label: "Practice questions", value: "62" },
-    { label: "Time learning", value: "1 h 40 m" },
+export function InstructorPreview() {
+  const stats = [
+    { label: "Students on track", value: "24 / 28" },
+    { label: "Average mastery", value: "78%" },
+    { label: "Need support", value: "4" },
+  ];
+  const skills = [
+    { name: "Cell structure", value: 86, note: "Strong" },
+    { name: "Photosynthesis", value: 71, note: "On track" },
+    { name: "Cell division", value: 52, note: "Reteach suggested" },
   ];
 
   return (
-    <figure className="preview preview-parent" aria-label="Illustration of a parent's weekly summary in UVBrain">
+    <figure className="preview preview-parent" aria-label="Illustration of an instructor's class insights in UVBrain">
       <div className="preview-device">
         <div className="preview-top">
           <span className="preview-dots" aria-hidden="true">
             <i /> <i /> <i />
           </span>
-          <span>Family overview</span>
+          <span>Intro to Biology · Section 2</span>
         </div>
         <div className="preview-body">
-          <p className="preview-kicker">This week</p>
-          <p className="preview-title">Maya’s progress</p>
+          <p className="preview-kicker">Class insights</p>
+          <p className="preview-title">Unit 2: The cell</p>
           <dl className="preview-stats">
-            {rows.map((row) => (
+            {stats.map((row) => (
               <div key={row.label}>
                 <dt>{row.label}</dt>
                 <dd>{row.value}</dd>
               </div>
             ))}
           </dl>
-          <div className="preview-notes">
-            <p>
-              <span className="note-chip strong">Getting stronger</span>
-              Equivalent fractions
-            </p>
-            <p>
-              <span className="note-chip review">Practice next</span>
-              Comparing fractions
-            </p>
+          <div className="skill-bars">
+            {skills.map((s) => (
+              <div key={s.name} className="skill-bar" data-low={s.value < 60 ? "true" : undefined}>
+                <div>
+                  <span>{s.name}</span>
+                  <span>{s.note}</span>
+                </div>
+                <div className="meter" aria-hidden="true">
+                  <span style={{ width: `${s.value}%` }} />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
-      <figcaption className="sr-only">Illustration with a fictional learner.</figcaption>
+      <figcaption className="sr-only">Illustration with a fictional class.</figcaption>
     </figure>
   );
 }

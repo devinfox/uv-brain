@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { CtaBand, PageHero, SectionIntro } from "@/components/site/Blocks";
 
 export const metadata: Metadata = {
-  title: "What kids learn",
-  description: "UVBrain covers every K–12 subject: math, English and reading, science, history and social studies, plus art, music and more.",
+  title: "Subjects",
+  description: "UVBrain supports learning in every subject, from K–12 math, English, science and history to college and graduate disciplines.",
 };
 
 const core = [
@@ -49,23 +49,26 @@ const core = [
   },
 ];
 
-const more = [
-  { name: "Art", body: "Color, composition and famous works, with projects kids can make at home." },
-  { name: "Music", body: "Rhythm, melody and how songs are put together." },
-  { name: "Filmmaking", body: "Telling stories with shots, sound and editing." },
-  { name: "How language works", body: "Sounds, words and where they come from." },
-  { name: "Big questions", body: "Kid-sized thinking about fairness, knowledge and how to reason well." },
+const higherEd = [
+  { name: "STEM", body: "Calculus, statistics, chemistry, physics, biology, computer science and engineering foundations." },
+  { name: "Humanities", body: "Writing, literature, philosophy, languages and history." },
+  { name: "Social sciences", body: "Psychology, economics, sociology and political science." },
+  { name: "Business", body: "Accounting, finance, marketing and management." },
+  { name: "Health sciences", body: "Anatomy, physiology, pharmacology and nursing fundamentals." },
+  { name: "Arts and media", body: "Art history, music theory, design and film." },
+  { name: "Graduate and professional", body: "Advanced coursework and review for qualifying and licensing exams." },
+  { name: "Readiness", body: "Bridge and developmental courses in math and writing." },
 ];
 
 export default function Subjects() {
   return (
     <>
-      <PageHero eyebrow="What kids learn" title={<>Every subject, <span className="text-brand">kindergarten to 12th grade.</span></>}>
+      <PageHero eyebrow="Subjects" title={<>Every subject, <span className="text-brand">every level.</span></>}>
         <p>
-          UVBrain covers the core subjects students study in school, and more
-          to explore beyond them. Learning is organized skill by skill. Each
-          student starts at their own level and moves forward as they master
-          each skill.
+          UVBrain supports learning across the curriculum, from the first
+          years of school to college and graduate study. Learning is organized
+          skill by skill. Each student starts at their own level and moves
+          forward as they master each skill.
         </p>
       </PageHero>
 
@@ -73,13 +76,13 @@ export default function Subjects() {
         {core.map((s) => (
           <a key={s.name} href={`#${s.tone}`}>{s.name}</a>
         ))}
-        <a href="#more">Art, music &amp; more</a>
+        <a href="#more">Higher education</a>
       </nav>
 
       {core.map((subject, i) => (
         <section key={subject.name} id={subject.tone} className={i % 2 ? "band band-soft subject-band" : "band band-tight subject-band"}>
           <div className="shell">
-            <SectionIntro title={subject.name} />
+            <SectionIntro eyebrow="K–12" title={subject.name} />
             <div className="grade-grid">
               {subject.bands.map((band) => (
                 <article key={band.grades} className="grade-card" data-tone={subject.tone}>
@@ -98,15 +101,14 @@ export default function Subjects() {
 
       <section id="more" className="band subject-band">
         <div className="shell">
-          <SectionIntro eyebrow="Beyond the core" title="Room to explore what they love.">
-            Alongside the core subjects, students can follow their curiosity
-            into the arts and other topics, with the same short lessons and
-            hands-on practice.
+          <SectionIntro eyebrow="Higher education" title="College and graduate disciplines.">
+            The same adaptive approach supports undergraduate courses, graduate
+            programs and professional study across the disciplines.
           </SectionIntro>
-          <div className="feature-grid more-grid">
-            {more.map((m) => (
+          <div className="feature-grid four">
+            {higherEd.map((m) => (
               <article key={m.name} className="feature">
-                <h3>{m.name}</h3>
+                <h3 className="no-icon">{m.name}</h3>
                 <p>{m.body}</p>
               </article>
             ))}

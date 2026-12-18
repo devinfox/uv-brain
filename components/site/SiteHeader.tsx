@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 
 export const navLinks = [
+  { href: "/why-uvbrain", label: "Why UVBrain" },
   { href: "/platform", label: "Platform" },
   { href: "/k-12", label: "K–12" },
   { href: "/higher-education", label: "Higher education" },
-  { href: "/subjects", label: "Subjects" },
   { href: "/about", label: "About" },
 ];
 

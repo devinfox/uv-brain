@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, Icon, PageHero, SectionIntro } from "@/components/site/Blocks";
-import { InstructorPreview } from "@/components/site/ProductPreview";
+import { InstructorDashboard } from "@/components/site/Screens";
 
 export const metadata: Metadata = {
   title: "Higher education",
@@ -96,13 +96,13 @@ export default function HigherEducation() {
       </section>
 
       <section className="band">
-        <div className="shell split split-reverse">
-          <InstructorPreview />
-          <SectionIntro eyebrow="Insight for faculty" title="Spend class time where it counts.">
+        <div className="shell">
+          <SectionIntro eyebrow="Insight for faculty" title="Spend class time where it counts." center>
             UVBrain shows instructors which concepts a section has mastered and
             which need another pass, so lectures, office hours and discussion
             sections go where students need them most.
           </SectionIntro>
+          <div className="wide-screen"><InstructorDashboard /></div>
         </div>
       </section>
 

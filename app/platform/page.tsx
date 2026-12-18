@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand, Icon, PageHero, SectionIntro } from "@/components/site/Blocks";
-import { InstructorPreview } from "@/components/site/ProductPreview";
+import { CourseScreen, FeedbackScreen, InstructorDashboard, PlacementScreen, StudentHomeScreen } from "@/components/site/Screens";
 
 export const metadata: Metadata = {
   title: "Platform",
@@ -124,14 +124,62 @@ export default function Platform() {
         </div>
       </section>
 
-      <section className="band band-soft">
+      <section className="band band-soft" id="paths">
         <div className="shell split">
-          <SectionIntro eyebrow="Insights" title="A live picture of mastery, from one student to the whole institution.">
+          <div>
+            <SectionIntro eyebrow="UVBrain Paths · Personalized learning" title="A personal path for every learner.">
+              An adaptive starting check finds where each learner is. From there,
+              UVBrain builds a path through the course and keeps adjusting it
+              after every lesson, practice set and quiz.
+            </SectionIntro>
+            <ul className="checks">
+              <li><Icon name="check" /> Adaptive placement in minutes</li>
+              <li><Icon name="check" /> Daily plans picked for each learner</li>
+              <li><Icon name="check" /> Explanations that fit the learner and the mistake</li>
+            </ul>
+          </div>
+          <div className="phone-pair"><PlacementScreen /><FeedbackScreen /></div>
+        </div>
+      </section>
+
+      <section className="band" id="classroom">
+        <div className="shell split split-reverse">
+          <CourseScreen />
+          <div>
+            <SectionIntro eyebrow="UVBrain Classroom · Teaching and courses" title="Courses built around skills.">
+              Organize any course into units and skills, with lessons, practice
+              and assessment built into each one. Every student moves through the
+              same course on a route that fits them.
+            </SectionIntro>
+            <ul className="checks">
+              <li><Icon name="check" /> Units, skills and lessons in one structure</li>
+              <li><Icon name="check" /> Practice and quizzes tied to every skill</li>
+              <li><Icon name="check" /> Works across sections and instructors</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="band band-soft" id="insights">
+        <div className="shell">
+          <SectionIntro eyebrow="UVBrain Insights · Assessment and growth" title="A live picture of mastery, from one student to the whole institution." center>
             Every lesson, practice set and quiz feeds a clear view of what has
             been mastered and what needs attention. Instructors act on it in
             class. Leaders use it to support programs at scale.
           </SectionIntro>
-          <InstructorPreview />
+          <div className="wide-screen"><InstructorDashboard /></div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="shell split">
+          <div>
+            <SectionIntro eyebrow="For students" title="An app students want to open.">
+              A calm, focused home that shows today’s plan, progress in every
+              subject and a guide ready to help, on any device.
+            </SectionIntro>
+          </div>
+          <div className="phone-solo"><StudentHomeScreen /></div>
         </div>
       </section>
 

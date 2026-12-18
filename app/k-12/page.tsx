@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, Icon, PageHero, SectionIntro } from "@/components/site/Blocks";
-import { StudentPreview } from "@/components/site/ProductPreview";
+import { ProgressScreen, StudentHomeScreen } from "@/components/site/Screens";
 
 export const metadata: Metadata = {
   title: "K–12 schools and districts",
@@ -103,7 +103,7 @@ export default function K12() {
               ))}
             </div>
           </div>
-          <StudentPreview />
+          <div className="phone-pair"><StudentHomeScreen /><ProgressScreen /></div>
         </div>
       </section>
 

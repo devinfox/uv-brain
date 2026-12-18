@@ -5,7 +5,11 @@ const columns = [
   {
     title: "Platform",
     links: [
+      { href: "/why-uvbrain", label: "Why UVBrain" },
       { href: "/platform", label: "Platform overview" },
+      { href: "/platform#paths", label: "UVBrain Paths" },
+      { href: "/platform#classroom", label: "UVBrain Classroom" },
+      { href: "/platform#insights", label: "UVBrain Insights" },
       { href: "/subjects", label: "Subjects" },
     ],
   },
@@ -57,6 +61,7 @@ export function SiteFooter() {
           <span>© {new Date().getFullYear()} UVBrain. All rights reserved.</span>
           <span>Personalized learning for every stage of education.</span>
         </div>
+        <div className="footer-wordmark" aria-hidden="true">UVBrain</div>
       </div>
     </footer>
   );
